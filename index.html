@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>暖居织物工坊 · 抖音秋冬家居服直播选品主图与闭环话术台</title>
+<style>
+  :root {
+    --bg-oat: #F6F2EB;
+    --bg-milk: #EFE8DC;
+    --bg-card: #FFFFFF;
+    --bg-soft: #FAF7F2;
+    --ink: #2C221E;
+    --ink-muted: #6E5F56;
+    --ink-faint: #9B8D84;
+    --matcha: #687D5B;
+    --matcha-soft: #E9EFE5;
+    --ginger: #C86D4B;
+    --ginger-soft: #F9EAE3;
+    --cocoa: #5D453B;
+    --caramel: #B89672;
+    --stitch: #D8CBB8;
+    --danger: #B34039;
+    --danger-soft: #FBE9E8;
+    --shadow-sm: 0 2px 10px rgba(44, 34, 30, 0.05);
+    --shadow-md: 0 10px 28px rgba(44, 34, 30, 0.08);
+    --shadow-lg: 0 18px 42px rgba(44, 34, 30, 0.14);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Courier New", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-oat);
+    background-image:
+      radial-gradient(rgba(110, 95, 86, 0.06) 1px, transparent 0),
+      radial-gradient(rgba(104, 125, 91, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    color: var(--ink);
+    line-height: 1.65;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--matcha); text-decoration: none; border-bottom: 1px dashed rgba(104,125,91,0.45); transition: all .2s; }
+  a:hover { color: var(--ginger); border-bottom-color: var(--ginger); }
+
+  /* 顶部吸顶织物导航 */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(246, 242, 235, 0.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px dashed var(--stitch);
+  }
+  .topbar-inner {
+    max-width: 1320px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-swatch {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--matcha) 0%, #8CA07F 52%, var(--ginger) 100%);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.45), var(--shadow-sm);
+    position: relative; flex-shrink: 0;
+  }
+  .brand-swatch::after {
+    content: ""; position: absolute; inset: 4px; border: 1px dashed rgba(255,255,255,0.7); border-radius: 8px;
+  }
+  .brand-title { font-family: var(--font-serif); font-size: 17.5px; font-weight: 700; letter-spacing: 0.4px; }
+  .brand-sub { font-size: 11.5px; color: var(--ink-muted); }
+
+  .nav-pills {
+    display: flex; align-items: center; gap: 5px;
+    background: var(--bg-milk); padding: 5px; border-radius: 999px;
+    border: 1px solid rgba(216, 203, 184, 0.75);
+    overflow-x: auto; max-width: 100%;
+  }
+  .nav-pill {
+    border: none; background: transparent; color: var(--ink-muted);
+    padding: 8px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: all .22s ease;
+    font-family: var(--font-sans);
+  }
+  .nav-pill:hover { color: var(--ink); }
+  .nav-pill.active {
+    background: var(--ink); color: #FAF7F2;
+    box-shadow: 0 4px 12px rgba(44, 34, 30, 0.18);
+  }
+
+  .btn-prompter {
+    border: 1.5px solid var(--ginger); background: var(--ginger); color: #fff;
+    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all .2s; box-shadow: 0 4px 14px rgba(200, 109, 75, 0.25);
+    white-space: nowrap;
+  }
+  .btn-prompter:hover { background: #B35A39; transform: translateY(-1px); }
+
+  /* 主容器 */
+  .container { max-width: 1320px; margin: 0 auto; padding: 26px 24px 80px; }
+
+  /* Hero 面料工坊展台 */
+  .hero {
+    background: linear-gradient(125deg, #FFFFFF 0%, #FAF5EC 58%, #EFE6D8 100%);
+    border-radius: 26px; padding: 32px 34px; margin-bottom: 26px;
+    border: 1px solid var(--stitch);
+    box-shadow: var(--shadow-md);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 10px;
+    border: 1px dashed rgba(184, 150, 114, 0.45); border-radius: 18px; pointer-events: none;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; align-items: center; position: relative; z-index: 1;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.4px;
+    color: var(--matcha); background: var(--matcha-soft);
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 13px; font-weight: 600;
+  }
+  .hero h1 {
+    font-family: var(--font-serif); font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.26; font-weight: 700; color: var(--ink); margin-bottom: 10px;
+  }
+  .hero p { font-size: 14px; color: var(--ink-muted); max-width: 630px; margin-bottom: 16px; }
+
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+  }
+  .btn-primary-soft {
+    border: none; background: var(--ink); color: #FAF7F2;
+    padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+  .btn-primary-soft:hover { background: var(--matcha); transform: translateY(-1px); }
+  .btn-outline-soft {
+    border: 1.5px solid var(--stitch); background: #fff; color: var(--ink);
+    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+  .btn-outline-soft:hover { border-color: var(--ginger); color: var(--ginger); }
+
+  /* 招牌织物色卡快捷切换条（带真实主图缩略） */
+  .swatch-strip { display: flex; flex-wrap: wrap; gap: 10px; }
+  .swatch-chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff; border: 1px solid var(--stitch); border-radius: 13px;
+    padding: 6px 12px 6px 6px; cursor: pointer; transition: all .2s;
+    box-shadow: var(--shadow-sm);
+  }
+  .swatch-chip:hover { transform: translateY(-2px); border-color: var(--ink); box-shadow: var(--shadow-md); }
+  .swatch-thumb {
+    width: 38px; height: 38px; border-radius: 9px; object-fit: cover;
+    border: 2px solid #fff; box-shadow: 0 2px 6px rgba(44,34,30,0.12); flex-shrink: 0;
+  }
+  .swatch-meta { text-align: left; }
+  .swatch-meta b { display: flex; align-items: center; gap: 5px; font-size: 13px; line-height: 1.25; color: var(--ink); }
+  .swatch-meta b i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .swatch-meta span { font-size: 11px; color: var(--ink-muted); font-family: var(--font-mono); }
+
+  /* Hero 右侧服装吊牌摘要卡 */
+  .hangtag-summary {
+    background: var(--ink); color: #FAF7F2; border-radius: 20px; padding: 20px 22px;
+    position: relative; box-shadow: 0 14px 32px rgba(44, 34, 30, 0.22);
+  }
+  .hangtag-hole {
+    width: 14px; height: 14px; border-radius: 50%; background: var(--bg-oat);
+    border: 2px solid var(--caramel); margin: 0 auto 12px;
+  }
+  .hangtag-label {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.3px;
+    color: var(--caramel); text-transform: uppercase; text-align: center; margin-bottom: 12px;
+  }
+  .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .care-item {
+    background: rgba(255,255,255,0.06); border: 1px dashed rgba(255,255,255,0.18);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .care-item .k { font-size: 11px; color: #CBBDB0; display: block; }
+  .care-item .v { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: #FFF; }
+  .care-item .s { font-size: 11px; color: #A6978B; }
+
+  /* 视图面板切换 */
+  .tab-panel { display: none; animation: fadeIn .26s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* 通用章节标题与卡片 */
+  .section-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin: 26px 0 16px;
+  }
+  .section-head h2 { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--ink); }
+  .section-head p { font-size: 13.5px; color: var(--ink-muted); }
+
+  .card {
+    background: var(--bg-card); border-radius: var(--radius-lg);
+    border: 1px solid rgba(216, 203, 184, 0.85);
+    padding: 22px 24px; box-shadow: var(--shadow-sm);
+  }
+  .card-soft {
+    background: var(--bg-soft); border-radius: var(--radius-md);
+    border: 1px dashed var(--stitch); padding: 15px 18px;
+  }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+  /* KPI 卡片 */
+  .kpi-card {
+    background: var(--bg-card); border-radius: var(--radius-md); padding: 18px 20px;
+    border: 1px solid rgba(216, 203, 184, 0.8); transition: transform .2s;
+  }
+  .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .kpi-tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    color: var(--matcha); background: var(--matcha-soft); padding: 2px 9px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .kpi-val { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .kpi-label { font-size: 13px; font-weight: 600; color: var(--ink-muted); margin-top: 4px; }
+  .kpi-sub { font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
+
+  /* 可视化条形图 */
+  .bar-row { margin-bottom: 14px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; gap: 8px; }
+  .bar-top b { color: var(--ink); }
+  .bar-top span { font-family: var(--font-mono); color: var(--ink-muted); font-size: 12.5px; }
+  .bar-track { height: 11px; background: var(--bg-milk); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width .6s cubic-bezier(.22,1,.36,1); }
+  .bar-note { font-size: 11.5px; color: var(--ink-faint); margin-top: 3px; }
+
+  .stack-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--bg-milk); margin: 8px 0; }
+  .stack-seg { height: 100%; transition: width .5s; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--ink-muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
+  .pain-item {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 12px; background: var(--bg-soft);
+    border: 1px dashed var(--stitch); margin-bottom: 10px;
+  }
+  .pain-badge {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    color: var(--ginger); background: var(--ginger-soft); padding: 3px 9px; border-radius: 8px; white-space: nowrap;
+  }
+
+  /* 账号筛选吊牌墙 */
+  .screen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .tag-card {
+    background: #fff; border-radius: 18px; padding: 16px; position: relative;
+    border: 1.5px solid var(--stitch); transition: all .22s; overflow: hidden;
+  }
+  .tag-card.pass:hover { transform: translateY(-3px); border-color: var(--matcha); box-shadow: var(--shadow-md); cursor: pointer; }
+  .tag-card.fail { background: #FAF5F4; border-color: rgba(179, 64, 57, 0.35); opacity: 0.9; }
+  .tag-thumb-strip {
+    display: flex; align-items: center; gap: 8px; margin: 10px 0 6px;
+  }
+  .tag-thumb-strip img {
+    width: 44px; height: 44px; border-radius: 9px; object-fit: cover;
+    border: 1px solid var(--stitch); background: var(--bg-soft);
+  }
+  .stamp-pass {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: var(--matcha-soft); color: var(--matcha);
+  }
+  .stamp-fail {
+    position: absolute; top: 14px; right: 12px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+    color: var(--danger); border: 2px solid var(--danger);
+    padding: 2px 8px; border-radius: 6px; transform: rotate(8deg);
+    background: rgba(255,255,255,0.88);
+  }
+  .tag-card h3 { font-family: var(--font-serif); font-size: 17px; margin: 8px 0 3px; }
+  .tag-card .dy { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); }
+  .tag-kv { display: flex; justify-content: space-between; font-size: 12.5px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--stitch); }
+  .tag-reason { font-size: 12px; color: var(--ink-muted); margin-top: 8px; line-height: 1.5; }
+
+  /* 双账号 PK 对比器 */
+  .pk-bar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: var(--bg-milk); padding: 14px 18px; border-radius: 16px; margin-bottom: 18px;
+    border: 1px solid var(--stitch);
+  }
+  .pk-select {
+    padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--stitch);
+    background: #fff; font-size: 13.5px; font-weight: 600; color: var(--ink);
+    font-family: var(--font-sans); cursor: pointer;
+  }
+  .pk-vs {
+    font-family: var(--font-serif); font-weight: 800; color: var(--ginger);
+    background: var(--ginger-soft); padding: 4px 12px; border-radius: 999px; font-size: 13px;
+  }
+  .pk-col {
+    background: #fff; border-radius: 20px; border: 1.5px solid var(--stitch);
+    overflow: hidden; box-shadow: var(--shadow-sm);
+  }
+  .pk-head { padding: 18px 22px; color: #fff; }
+  .pk-head h3 { font-family: var(--font-serif); font-size: 21px; }
+  .pk-head .sub { font-size: 12.5px; opacity: 0.92; margin-top: 2px; }
+  .pk-body { padding: 18px 22px; }
+
+  .pk-visual-row {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin-bottom: 16px;
+  }
+  .pk-room-box {
+    position: relative; border-radius: 14px; overflow: hidden; cursor: zoom-in;
+    border: 1px solid var(--stitch); background: var(--bg-soft); height: 205px;
+  }
+  .pk-room-box img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+  .pk-room-box:hover img { transform: scale(1.04); }
+  .pk-room-cap {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 7px 10px;
+    background: linear-gradient(transparent, rgba(30,22,18,0.82));
+    color: #fff; font-size: 11.5px; font-weight: 600;
+  }
+  .pk-mini-prods {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .pk-mini-prod {
+    position: relative; border-radius: 10px; overflow: hidden; cursor: zoom-in;
+    border: 1px solid var(--stitch); background: var(--bg-soft); height: 98px;
+  }
+  .pk-mini-prod img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .pk-mini-prod:hover img { transform: scale(1.06); }
+  .pk-mini-price {
+    position: absolute; bottom: 4px; left: 4px;
+    background: rgba(44,34,30,0.84); color: #fff;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    padding: 1px 6px; border-radius: 6px;
+  }
+
+  .pk-metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .pk-metric { background: var(--bg-soft); padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--stitch); }
+  .pk-metric span { font-size: 11px; color: var(--ink-faint); display: block; }
+  .pk-metric b { font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
+  .pk-block { margin-top: 13px; padding-top: 13px; border-top: 1px dashed var(--stitch); }
+  .pk-block h4 { font-size: 13px; color: var(--matcha); margin-bottom: 5px; letter-spacing: 0.4px; }
+  .pk-block p { font-size: 13.5px; color: var(--ink-muted); }
+
+  /* 话术工坊 */
+  .studio-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .acc-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .acc-tab {
+    border: 1.5px solid var(--stitch); background: #fff; color: var(--ink);
+    padding: 8px 15px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all .2s;
+  }
+  .acc-tab .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .acc-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* 账号实景 + 货盘缩略导览条 */
+  .studio-visual-banner {
+    background: #fff; border: 1px solid var(--stitch); border-radius: 20px;
+    padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
+    display: grid; grid-template-columns: 160px 1.2fr 1.1fr; gap: 18px; align-items: center;
+  }
+  .studio-room-thumb {
+    width: 100%; height: 130px; border-radius: 14px; object-fit: cover;
+    border: 1px solid var(--stitch); cursor: zoom-in;
+  }
+  .studio-mini-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .studio-mini-item {
+    border-radius: 10px; overflow: hidden; border: 1px solid var(--stitch);
+    background: var(--bg-soft); cursor: zoom-in; position: relative; aspect-ratio: 1 / 1;
+  }
+  .studio-mini-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+  .studio-mini-item:hover img { transform: scale(1.06); }
+  .studio-mini-item span {
+    position: absolute; bottom: 3px; left: 3px; right: 3px; text-align: center;
+    background: rgba(44,34,30,0.82); color: #fff; font-family: var(--font-mono);
+    font-size: 10.5px; font-weight: 700; padding: 1px 4px; border-radius: 5px;
+  }
+
+  /* 视图模式切换器（闭环剧本 vs 6大模块） */
+  .mode-switch-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; background: var(--bg-milk); padding: 10px 14px; border-radius: 16px;
+    margin-bottom: 16px; border: 1px solid var(--stitch);
+  }
+  .seg-group { display: inline-flex; background: rgba(255,255,255,0.75); padding: 4px; border-radius: 12px; gap: 4px; }
+  .seg-btn {
+    border: none; background: transparent; color: var(--ink-muted);
+    padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .18s;
+  }
+  .seg-btn.active { background: var(--ink); color: #FAF7F2; }
+
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: var(--bg-soft); padding: 11px 15px; border-radius: 14px; margin-bottom: 16px;
+    border: 1px dashed var(--stitch);
+  }
+  .mod-chip {
+    border: 1px solid var(--stitch); background: #fff; color: var(--ink-muted);
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all .18s;
+  }
+  .mod-chip.active { background: var(--matcha); color: #fff; border-color: var(--matcha); }
+  .search-input {
+    margin-left: auto; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--stitch);
+    background: #fff; font-size: 13px; min-width: 220px; color: var(--ink); outline: none;
+  }
+  .search-input:focus { border-color: var(--matcha); }
+
+  /* 逻辑闭环剧本时间轴 */
+  .flow-timeline { position: relative; padding-left: 26px; }
+  .flow-timeline::before {
+    content: ""; position: absolute; left: 9px; top: 14px; bottom: 14px;
+    width: 2px; background: repeating-linear-gradient(to bottom, var(--caramel) 0 6px, transparent 6px 12px);
+  }
+  .flow-card {
+    position: relative; background: #fff; border-radius: 18px; padding: 20px 22px;
+    margin-bottom: 16px; border: 1px solid var(--stitch); box-shadow: var(--shadow-sm);
+  }
+  .flow-card::before {
+    content: ""; position: absolute; left: -22px; top: 24px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--ginger); border: 3px solid var(--bg-oat);
+    box-shadow: 0 0 0 1.5px var(--ginger);
+  }
+  .flow-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .flow-title { font-family: var(--font-serif); font-size: 17.5px; font-weight: 700; color: var(--ink); }
+  .flow-action {
+    background: var(--bg-soft); border: 1px dashed var(--stitch); border-radius: 10px;
+    padding: 8px 13px; font-size: 12.5px; color: var(--ink-muted); margin-bottom: 12px;
+  }
+  .flow-action b { color: var(--matcha); }
+  .flow-lines {
+    font-size: 14.5px; line-height: 1.82; color: var(--ink);
+  }
+  .flow-lines p {
+    margin-bottom: 9px; padding: 10px 14px; border-radius: 11px;
+    background: #FCFBF9; border-left: 3.5px solid var(--matcha);
+  }
+  .flow-lines p.is-sub { border-left-color: var(--ginger); background: #FCF6F3; }
+  .flow-lines p:last-child { margin-bottom: 0; }
+
+  .script-card {
+    background: #fff; border-radius: 18px; padding: 20px 22px; margin-bottom: 16px;
+    border: 1px solid var(--stitch); box-shadow: var(--shadow-sm);
+  }
+  .script-card-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .script-card-head h3 { font-family: var(--font-serif); font-size: 18px; color: var(--ink); }
+  .script-summary { font-size: 13px; color: var(--ink-muted); margin-bottom: 14px; }
+
+  .quote-box {
+    background: var(--bg-soft); border-left: 4px solid var(--matcha);
+    border-radius: 0 12px 12px 0; padding: 13px 16px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+  }
+  .quote-box.role-sub { border-left-color: var(--ginger); background: #FCF6F3; }
+  .quote-box.role-ctrl { border-left-color: var(--cocoa); background: #F5F1EC; }
+  .quote-role {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    margin-bottom: 5px; background: var(--matcha-soft); color: var(--matcha);
+  }
+  .quote-box.role-sub .quote-role { background: var(--ginger-soft); color: var(--ginger); }
+  .quote-box.role-ctrl .quote-role { background: #E6DDD5; color: var(--cocoa); }
+  .quote-text { font-size: 14px; color: var(--ink); line-height: 1.75; }
+  .btn-copy {
+    border: 1px solid var(--stitch); background: #fff; color: var(--ink-muted);
+    padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    white-space: nowrap; flex-shrink: 0; transition: all .18s; font-weight: 600;
+  }
+  .btn-copy:hover { border-color: var(--matcha); color: var(--matcha); background: var(--matcha-soft); }
+
+  /* 产品主图卡片画廊 */
+  .prod-toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: var(--bg-milk); padding: 14px 16px; border-radius: 16px; margin-bottom: 14px;
+    border: 1px solid var(--stitch);
+  }
+  .prod-acc-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .prod-acc-pill {
+    border: 1.5px solid var(--stitch); background: #fff; color: var(--ink);
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all .18s;
+  }
+  .prod-acc-pill i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .prod-acc-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .price-slider-wrap { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); }
+  .price-slider-wrap input[type="range"] { accent-color: var(--ginger); cursor: pointer; }
+
+  .prod-meta-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    font-size: 12.5px; color: var(--ink-muted); margin-bottom: 14px; padding: 0 4px;
+  }
+
+  .prod-gallery {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .prod-card {
+    background: #fff; border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(216, 203, 184, 0.9);
+    box-shadow: var(--shadow-sm); transition: all .24s ease;
+    display: flex; flex-direction: column;
+  }
+  .prod-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--caramel); }
+
+  .prod-img-wrap {
+    position: relative; width: 100%; aspect-ratio: 1 / 1;
+    background: var(--bg-soft); overflow: hidden; cursor: zoom-in;
+  }
+  .prod-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .42s cubic-bezier(.22,1,.36,1);
+  }
+  .prod-card:hover .prod-img-wrap img { transform: scale(1.06); }
+
+  .prod-badge-slot {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(44, 34, 30, 0.86); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .prod-badge-slot.is-main { background: var(--ginger); }
+  .prod-badge-src {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(233, 239, 229, 0.94); color: var(--matcha);
+    font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    border: 1px solid rgba(104, 125, 91, 0.25);
+  }
+  .prod-badge-src.is-real {
+    background: rgba(246, 242, 235, 0.94); color: var(--cocoa);
+    border-color: rgba(93, 69, 59, 0.25);
+  }
+  .prod-badge-acc {
+    position: absolute; bottom: 10px; left: 10px;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255, 255, 255, 0.94); color: var(--ink);
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .prod-badge-acc i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  .prod-card-body {
+    padding: 14px 15px 15px; display: flex; flex-direction: column; flex: 1;
+  }
+  .prod-price-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+  }
+  .price-exact {
+    font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--ginger); line-height: 1.1;
+  }
+  .price-orig { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); text-align: right; }
+  .prod-title {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.48;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    margin-bottom: 10px; min-height: 40px;
+  }
+  .prod-tags {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px;
+  }
+  .pill-mini {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px;
+    background: var(--bg-milk); color: var(--ink-muted); white-space: nowrap; font-weight: 600;
+  }
+  .pill-mini.matcha { background: var(--matcha-soft); color: var(--matcha); }
+  .pill-mini.ginger { background: var(--ginger-soft); color: var(--ginger); }
+
+  .prod-card-foot {
+    margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--stitch);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .prod-link-btn {
+    border: none; background: transparent; color: var(--matcha); font-size: 12px;
+    font-weight: 700; cursor: pointer; padding: 2px 0;
+  }
+  .prod-link-btn:hover { color: var(--ginger); }
+
+  /* 表格视图 */
+  .prod-table-wrap { overflow-x: auto; background: #fff; border-radius: 18px; border: 1px solid var(--stitch); box-shadow: var(--shadow-sm); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: var(--bg-soft); color: var(--ink-muted); font-weight: 700; text-align: left;
+    padding: 13px 14px; border-bottom: 1.5px solid var(--stitch); white-space: nowrap;
+  }
+  td { padding: 11px 14px; border-bottom: 1px dashed #EAE1D5; vertical-align: middle; }
+  tr:hover td { background: #FCF9F5; }
+  .tbl-thumb {
+    width: 52px; height: 52px; border-radius: 10px; object-fit: cover;
+    border: 1px solid var(--stitch); cursor: zoom-in; display: block;
+  }
+
+  /* 我的首播定制器 */
+  .builder-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: start; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+  .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choice-btn {
+    border: 1.5px solid var(--stitch); background: #fff; color: var(--ink-muted);
+    padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .18s;
+  }
+  .choice-btn.active { background: var(--matcha); color: #fff; border-color: var(--matcha); }
+  .plan-output {
+    background: linear-gradient(160deg, #FFFFFF 0%, #FAF5EC 100%);
+    border: 1.5px solid var(--matcha); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-md);
+  }
+
+  /* 提词器 Modal & 大图 Lightbox Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(24, 18, 15, 0.78); backdrop-filter: blur(8px);
+    z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #1F1815; color: #F6F2EB; width: 100%; max-width: 880px;
+    border-radius: 24px; border: 1px solid #4A3B34; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .modal-head {
+    padding: 16px 24px; background: #2A211D; border-bottom: 1px dashed #4A3B34;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .timer-display {
+    font-family: var(--font-mono); font-size: 26px; font-weight: 800; color: #F09C77;
+    background: rgba(200, 109, 75, 0.16); padding: 4px 16px; border-radius: 12px;
+  }
+  .step-progress { display: grid; gap: 6px; padding: 13px 24px; background: #241C18; }
+  .step-bar-item {
+    padding: 7px 6px; border-radius: 8px; text-align: center; font-size: 11.5px; font-weight: 600;
+    background: rgba(255,255,255,0.06); color: #9F9086; cursor: pointer; transition: all .2s;
+  }
+  .step-bar-item.active { background: var(--matcha); color: #fff; }
+  .prompter-stage {
+    padding: 24px 28px; min-height: 290px; max-height: 54vh; overflow-y: auto;
+  }
+  .prompter-stage h3 { font-family: var(--font-serif); font-size: 21px; color: #E2C6A6; margin-bottom: 10px; }
+  .prompter-action {
+    font-size: 13px; color: #CBBDB0; background: rgba(255,255,255,0.05);
+    border: 1px dashed rgba(255,255,255,0.16); padding: 9px 13px; border-radius: 10px; margin-bottom: 14px;
+  }
+  .prompter-quote {
+    font-size: 18px; line-height: 1.82; color: #FFF; margin-bottom: 12px;
+    padding: 14px 18px; border-radius: 14px; background: rgba(255,255,255,0.06);
+    border-left: 4px solid var(--ginger);
+  }
+  .modal-foot {
+    padding: 14px 24px; background: #2A211D; border-top: 1px dashed #4A3B34;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .btn-dark {
+    border: 1px solid #5D4B42; background: #382C26; color: #FAF7F2;
+    padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-dark.primary { background: var(--matcha); border-color: var(--matcha); }
+  .btn-dark:hover { filter: brightness(1.12); }
+
+  /* Lightbox 大图框 */
+  .lightbox-box {
+    background: #FAF7F2; color: var(--ink); width: 100%; max-width: 780px;
+    border-radius: 22px; overflow: hidden; border: 1px solid var(--stitch);
+    box-shadow: 0 26px 70px rgba(0,0,0,0.45);
+    display: grid; grid-template-columns: 1.15fr 1fr;
+  }
+  .lightbox-img-pane {
+    background: #221B17; display: flex; align-items: center; justify-content: center;
+    min-height: 360px; max-height: 75vh; overflow: hidden;
+  }
+  .lightbox-img-pane img { width: 100%; height: 100%; object-fit: contain; max-height: 75vh; }
+  .lightbox-info-pane {
+    padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s;
+    z-index: 200; box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer {
+    max-width: 1320px; margin: 0 auto; padding: 24px; font-size: 12px; color: var(--ink-faint);
+    border-top: 1px dashed var(--stitch);
+  }
+
+  @media (max-width: 1120px) {
+    .prod-gallery { grid-template-columns: repeat(3, 1fr); }
+    .studio-visual-banner { grid-template-columns: 140px 1fr; }
+    .studio-mini-strip { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 960px) {
+    .hero-grid, .grid-2, .grid-3, .builder-grid, .lightbox-box { grid-template-columns: 1fr; }
+    .prod-gallery { grid-template-columns: repeat(2, 1fr); }
+    .pk-visual-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 22px 18px; }
+    .container { padding: 16px 14px 60px; }
+    .prod-gallery { grid-template-columns: 1fr; }
+    .pk-metric-grid { grid-template-columns: repeat(2, 1fr); }
+    .studio-visual-banner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-swatch"></div>
+      <div>
+        <div class="brand-title">暖居织物工坊 · 直播作战台</div>
+        <div class="brand-sub">抖音秋冬家居服 · 产品主图画廊 & 零掐断逻辑闭环话术</div>
+      </div>
+    </div>
+    <nav class="nav-pills" role="tablist">
+      <button class="nav-pill active" data-tab="products">产品主图选品库</button>
+      <button class="nav-pill" data-tab="scripts">闭环话术工坊</button>
+      <button class="nav-pill" data-tab="compare">标杆筛选与 PK</button>
+      <button class="nav-pill" data-tab="market">赛道大盘</button>
+      <button class="nav-pill" data-tab="planner">我的首播方案</button>
+    </nav>
+    <button class="btn-prompter" id="openPrompterBtn">▶ 2.5分钟闭环提词</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO 面料色卡展台 -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">● 2026 秋冬实测 · 34组产品主图 + 零前后掐断闭环话术</div>
+        <h1>从真实产品主图到一轮完整闭环话术，<br>拿来即播的家居服自然流作战画册</h1>
+        <p>严格剔除高投放与单店铺号，精选 4 位纯自然流个人达人标杆：展示 34 组精确售价产品主图卡片，并将全部实播话术重构为逻辑顺畅、起承转合完整、无半句断头的直接照读剧本。</p>
+        <div class="hero-actions">
+          <button class="btn-primary-soft" id="heroGoGallery">🖼️ 浏览 34 组产品主图画廊</button>
+          <button class="btn-outline-soft" id="heroGoScripts">🎙 查看完整逻辑闭环话术</button>
+        </div>
+        <div class="swatch-strip" id="heroSwatchStrip"></div>
+      </div>
+      <div class="hangtag-summary">
+        <div class="hangtag-hole"></div>
+        <div class="hangtag-label">ATELIER SPEC · 调研资产水洗标</div>
+        <div class="care-grid">
+          <div class="care-item"><span class="k">纯自然流个人标杆</span><span class="v">4 位</span><span class="s">覆盖 ¥39.9 ~ ¥159.9</span></div>
+          <div class="care-item"><span class="k">产品主图精准选品</span><span class="v" id="skuTotalCount">34 组</span><span class="s">点击主图可放大看细节</span></div>
+          <div class="care-item"><span class="k">闭环话术连贯质检</span><span class="v">100%</span><span class="s">零掐断 · 可直接照读</span></div>
+          <div class="care-item"><span class="k">TOP50 白牌占比</span><span class="v">86%</span><span class="s">低垄断 · 极利好新号</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1 (DEFAULT): 产品主图选品库 -->
+  <section class="tab-panel active" id="tab-products">
+    <div class="section-head">
+      <div>
+        <h2>四大自然流达人 · 产品主图与精确售价画廊</h2>
+        <p>不同达人所售款式以产品主图卡片直观呈现，拒绝模糊价格带！点击任意产品主图可弹出高清大图与卖点详情</p>
+      </div>
+      <div class="seg-group" id="prodViewSwitch">
+        <button class="seg-btn active" data-view="gallery">🖼️ 主图画廊视图</button>
+        <button class="seg-btn" data-view="table">📊 比价表格视图</button>
+      </div>
+    </div>
+
+    <div class="prod-acc-pills" id="prodAccPills"></div>
+
+    <div class="prod-toolbar">
+      <div class="price-slider-wrap">
+        <span>最高精确售价：</span>
+        <input type="range" id="prodMaxPrice" min="20" max="170" step="5" value="170" />
+        <b style="font-family:var(--font-mono);color:var(--ginger);" id="prodMaxPriceVal">≤ ¥170</b>
+      </div>
+      <select class="pk-select" id="prodSort">
+        <option value="default">按达人默认车位排序</option>
+        <option value="asc">精确售价从低到高 ↑</option>
+        <option value="desc">精确售价从高到低 ↓</option>
+      </select>
+      <input type="text" class="search-input" id="prodSearch" placeholder="搜款式/面料：太阳花 / 米粒绒 / 夹棉 / 男士 / 睡袍..." />
+    </div>
+
+    <div class="prod-meta-bar">
+      <span id="prodCountTip"></span>
+      <span>💡 提示：菲菲日记与玲玲情侣款为实时抓取官方小黄车主图；蔓柯与帆帆因晚间下播，采用同场直播实拍与主页高清实拍主图</span>
+    </div>
+
+    <div class="prod-gallery" id="prodGallery"></div>
+
+    <div class="prod-table-wrap" id="prodTableWrap" style="display:none;">
+      <table>
+        <thead>
+          <tr>
+            <th>产品主图</th>
+            <th>对标达人</th>
+            <th>车位</th>
+            <th>商品标题</th>
+            <th>产品类型</th>
+            <th>精确售价</th>
+            <th>原价 / 优惠券</th>
+            <th>核心卖点</th>
+            <th>佣金</th>
+          </tr>
+        </thead>
+        <tbody id="prodTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: 逻辑闭环话术工坊 -->
+  <section class="tab-panel" id="tab-scripts">
+    <div class="section-head">
+      <div>
+        <h2>逻辑闭环话术工坊（零掐断连贯剧本 + 6 大运营模块）</h2>
+        <p>已全部重新梳理校对：每段话术均按「留人钩子 → 面料工艺塑品 → 信任背书 → 尺码答疑 → 阶梯促单 → 副播中控收口」闭环成文，绝无半句截断</p>
+      </div>
+    </div>
+
+    <div class="studio-controls">
+      <div class="acc-tabs" id="scriptAccTabs"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-copy" id="copyFullFlowBtn" style="background:var(--ink);color:#fff;border-color:var(--ink);padding:9px 15px;">📋 复制完整闭环剧本</button>
+        <button class="btn-copy" id="copyAllScriptsBtn" style="padding:9px 14px;">复制 6 模块拆解版</button>
+      </div>
+    </div>
+
+    <!-- 当前达人实景画面 + 主推产品主图快览 -->
+    <div class="studio-visual-banner" id="studioVisualBanner"></div>
+
+    <div class="mode-switch-bar">
+      <div class="seg-group" id="scriptModeSwitch">
+        <button class="seg-btn active" data-mode="flow">🎬 完整闭环剧本（连贯顺读）</button>
+        <button class="seg-btn" data-mode="modules">🧩 6 大专业运营模块</button>
+        <button class="seg-btn" data-mode="both">📑 全部展开对照</button>
+      </div>
+      <input type="text" class="search-input" id="scriptSearch" placeholder="搜话术关键词：运费险 / 350克 / AB货 / 第一批大货..." />
+    </div>
+
+    <div class="filter-bar" id="moduleFilterBar" style="display:none;">
+      <button class="mod-chip active" data-mod="all">全部 6 大模块</button>
+      <button class="mod-chip" data-mod="opening">① 开场留人</button>
+      <button class="mod-chip" data-mod="product">② 塑品工艺</button>
+      <button class="mod-chip" data-mod="trust">③ 价值锚点/信任</button>
+      <button class="mod-chip" data-mod="qa">④ 选码/痛点答疑</button>
+      <button class="mod-chip" data-mod="closing">⑤ 促单逼单</button>
+      <button class="mod-chip" data-mod="handoff">⑥ 副播/中控连带</button>
+    </div>
+
+    <div id="fullFlowSection"></div>
+    <div id="scriptList"></div>
+  </section>
+
+  <!-- TAB 3: 标杆筛选与双账号 PK -->
+  <section class="tab-panel" id="tab-compare">
+    <div class="section-head">
+      <div>
+        <h2>对标账号严格质检墙（自然流 + 个人达人 + 非单店铺）</h2>
+        <p>点击任意通过质检的达人卡片，可直达它的完整闭环话术；Yamy 因 99.97% 成交来自单一店铺且付费高达 22.68% 已严格 PASS</p>
+      </div>
+    </div>
+    <div class="screen-grid" id="screeningWall"></div>
+
+    <div class="section-head">
+      <div>
+        <h2>双账号同屏 PK 对比器（实景画面 · 主推主图 · 精确售价 · 运营风格）</h2>
+        <p>自由任选 2 位自然流标杆同屏对比，直观对照直播间布景、货盘风格与数据表现</p>
+      </div>
+    </div>
+    <div class="pk-bar">
+      <label style="font-size:13px;font-weight:700;">左侧对标：</label>
+      <select class="pk-select" id="pkLeft"></select>
+      <span class="pk-vs">VS</span>
+      <label style="font-size:13px;font-weight:700;">右侧对标：</label>
+      <select class="pk-select" id="pkRight"></select>
+      <button class="btn-copy" id="pkSwapBtn" style="margin-left:auto;padding:8px 14px;">⇄ 互换对比</button>
+    </div>
+    <div class="grid-2" id="pkStage"></div>
+  </section>
+
+  <!-- TAB 4: 赛道大盘 -->
+  <section class="tab-panel" id="tab-market">
+    <div class="section-head">
+      <div>
+        <h2>秋冬家居服/睡衣赛道全景大盘</h2>
+        <p>基于近 7 天「加绒睡衣」TOP 2000 动销商品大盘 & 抖音「睡衣」类目（20944）近 30 天账号数据</p>
+      </div>
+    </div>
+    <div class="grid-3" id="marketKpis"></div>
+
+    <div class="grid-2" style="margin-top:20px;">
+      <div class="card">
+        <div class="section-head" style="margin-top:0;">
+          <div>
+            <h2>核心价格带销售额 & 销量分布</h2>
+            <p>50–100 元占半壁江山，100–300 元是核心利润带</p>
+          </div>
+        </div>
+        <div id="priceBandChart"></div>
+      </div>
+      <div class="card">
+        <div class="section-head" style="margin-top:0;">
+          <div>
+            <h2>成交地域大仓（湿冷无集中供暖带）</h2>
+            <p>河南、江浙皖、两湖占据成交核心大仓，话术切入首选</p>
+          </div>
+        </div>
+        <div id="provinceChart"></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px;">
+      <div class="card">
+        <div class="section-head" style="margin-top:0;">
+          <div>
+            <h2>三大阵营流量结构实测对比（TOP 50 均值）</h2>
+            <p>品牌号强依赖付费（41.7%），达人号与商家号靠自然推荐 Feed 起量</p>
+          </div>
+        </div>
+        <div id="campFlowChart"></div>
+      </div>
+      <div class="card">
+        <div class="section-head" style="margin-top:0;">
+          <div>
+            <h2>用户评价雷区与直播间现场破痛点动作</h2>
+            <p>把最高频差评直接前置在镜头前演示，转化率立刻抬升</p>
+          </div>
+        </div>
+        <div id="painPointList"></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>抖音家居服赛道五大核心直播类型</h2>
+        <p>新直播间冷启动优先切入「类型 2（源头厂播自然流）+ 类型 3（精简爆款憋单）」或「类型 4（高品质细分）」</p>
+      </div>
+    </div>
+    <div class="grid-3" id="liveTypeCards"></div>
+  </section>
+
+  <!-- TAB 5: 我的首播方案生成器 -->
+  <section class="tab-panel" id="tab-planner">
+    <div class="section-head">
+      <div>
+        <h2>新直播间冷启动 · 专属首播方案生成器</h2>
+        <p>选择您当前的货盘定位、面料卖点、主播身高与团队人数，立即匹配最适合抄作业的标杆路线与中控刷屏词</p>
+      </div>
+    </div>
+    <div class="builder-grid">
+      <div class="card">
+        <div class="form-group">
+          <label>1. 你的主力秋冬睡衣目标售价档位</label>
+          <div class="choice-row" data-group="tier">
+            <button class="choice-btn active" data-val="low">¥39.9–¥49.9 极致走量清货流</button>
+            <button class="choice-btn" data-val="mid">¥79.9–¥99.9 情侣夹棉/高性价比流</button>
+            <button class="choice-btn" data-val="high">¥89.9–¥159.9 高品质双层复合/复古流</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>2. 当前直播间配置人手</label>
+          <div class="choice-row" data-group="crew">
+            <button class="choice-btn active" data-val="dual">双人配合（女主播 + 副播/中控）</button>
+            <button class="choice-btn" data-val="solo">单人开播（主播独自过款答疑）</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>3. 你的主打面料 / 核心卖点</label>
+          <div class="choice-row" data-group="fabric">
+            <button class="choice-btn active" data-val="mili">加厚米粒绒 / 珊瑚绒（可外穿）</button>
+            <button class="choice-btn" data-val="double">雪花绒+北极绒双层复合（三斤多）</button>
+            <button class="choice-btn" data-val="cotton">熊猫绒三层夹棉（一套四斤/零下15度）</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>4. 主播身高 & 常规自穿尺码（自动生成公屏选码话术）</label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input type="number" id="planHeight" value="163" min="145" max="185" class="search-input" style="margin-left:0;min-width:120px;width:130px;" />
+            <span style="align-self:center;font-size:13px;color:var(--ink-muted);">cm，实穿</span>
+            <select id="planSize" class="pk-select">
+              <option value="L码">L码</option>
+              <option value="大码(130cm)">大码(130cm)</option>
+              <option value="中码">中码</option>
+              <option value="XL码">XL码</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>5. 主推 1 号款精确到手价（元）</label>
+          <input type="text" id="planPrice" value="49.9" class="search-input" style="margin-left:0;width:160px;" />
+        </div>
+      </div>
+
+      <div class="plan-output" id="planResult"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 2.5 分钟实战提词演练 Modal（直连完整逻辑闭环剧本） -->
+<div class="modal-backdrop" id="prompterModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span style="font-family:var(--font-serif);font-size:18px;font-weight:700;">🎙 2.5 分钟完整闭环提词器</span>
+        <select class="pk-select" id="prompterAccSelect" style="background:#382C26;color:#fff;border-color:#5D4B42;padding:6px 12px;font-size:13px;"></select>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="timer-display" id="prompterTimer">02:30</div>
+        <button class="btn-dark" id="closePrompterBtn">✕ 关闭</button>
+      </div>
+    </div>
+    <div class="step-progress" id="prompterSteps"></div>
+    <div class="prompter-stage" id="prompterStage"></div>
+    <div class="modal-foot">
+      <div style="display:flex;gap:8px;">
+        <button class="btn-dark primary" id="prompterPlayBtn">▶ 开始 2:30 倒计时</button>
+        <button class="btn-dark" id="prompterResetBtn">↺ 重置</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-dark" id="prompterPrevBtn">← 上一幕</button>
+        <button class="btn-dark" id="prompterNextBtn">下一幕 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 产品主图 & 直播间实景高清灯箱 Modal -->
+<div class="modal-backdrop" id="lightboxModal">
+  <div class="lightbox-box">
+    <div class="lightbox-img-pane">
+      <img id="lbImg" src="" alt="产品高清主图" />
+    </div>
+    <div class="lightbox-info-pane">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <span class="stamp-pass" id="lbSourceBadge">官方主图</span>
+          <button class="btn-copy" id="closeLightboxBtn">✕ 关闭</button>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-faint);margin-bottom:4px;" id="lbAccMeta"></div>
+        <h3 style="font-family:var(--font-serif);font-size:19px;line-height:1.4;margin-bottom:12px;" id="lbTitle"></h3>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:14px;" id="lbPriceWrap">
+          <span class="price-exact" style="font-size:26px;" id="lbPrice"></span>
+          <span class="price-orig" style="font-size:12.5px;" id="lbOrig"></span>
+        </div>
+        <div class="card-soft" style="font-size:13px;color:var(--ink-muted);" id="lbDetail"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;" id="lbActions"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<footer>
+  <p><strong>数据口径与主图说明：</strong><span id="disclaimerText"></span></p>
+  <p style="margin-top:6px;">暖居织物工坊 · 抖音秋冬家居服/睡衣自然流直播作战台（2026-11-29 实测质检版）</p>
+</footer>
+
+<script src="./data.js"></script>
+<script>
+(function() {
+  const D = window.PAJAMA_DATA;
+  const ACC_KEYS = ['feifei', 'manke', 'fanfan', 'lingling'];
+  const MOD_KEYS = ['opening', 'product', 'trust', 'qa', 'closing', 'handoff'];
+  const MOD_LABELS = {
+    opening: '① 开场留人', product: '② 塑品工艺', trust: '③ 价值锚点',
+    qa: '④ 选码答疑', closing: '⑤ 促单逼单', handoff: '⑥ 副播中控'
+  };
+
+  let state = {
+    activeTab: 'products',
+    pkLeft: 'feifei',
+    pkRight: 'fanfan',
+    scriptAcc: 'feifei',
+    scriptMode: 'flow', // 'flow' | 'modules' | 'both'
+    scriptMod: 'all',
+    scriptQuery: '',
+    prodAcc: 'all',
+    prodView: 'gallery', // 'gallery' | 'table'
+    prodMaxPrice: 170,
+    prodSort: 'default',
+    prodQuery: '',
+    plan: { tier: 'low', crew: 'dual', fabric: 'mili', height: '163', size: 'L码', price: '49.9' },
+    prompter: { acc: 'feifei', step: 0, seconds: 150, running: false, interval: null }
+  };
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function copyText(txt, tip) {
+    const message = tip || '已复制到剪贴板，可直接粘贴使用';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast(message)).catch(() => fallbackCopy(txt, message));
+    } else {
+      fallbackCopy(txt, message);
+    }
+  }
+  function fallbackCopy(txt, tip) {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast(tip);
+  }
+
+  function switchTab(tabId) {
+    state.activeTab = tabId;
+    document.querySelectorAll('.nav-pill').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-pill').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.getElementById('heroGoGallery').onclick = () => switchTab('products');
+  document.getElementById('heroGoScripts').onclick = () => switchTab('scripts');
+
+  // 高清灯箱逻辑
+  function openLightbox(opts) {
+    document.getElementById('lbImg').src = opts.img;
+    document.getElementById('lbSourceBadge').textContent = opts.imgNote || '实拍主图';
+    document.getElementById('lbAccMeta').textContent = opts.accMeta || '';
+    document.getElementById('lbTitle').textContent = opts.title || '';
+    const priceWrap = document.getElementById('lbPriceWrap');
+    if (opts.price) {
+      priceWrap.style.display = 'flex';
+      document.getElementById('lbPrice').textContent = opts.price;
+      document.getElementById('lbOrig').textContent = opts.origPrice || '';
+    } else {
+      priceWrap.style.display = 'none';
+    }
+    document.getElementById('lbDetail').innerHTML = opts.detail || '';
+    const actEl = document.getElementById('lbActions');
+    if (opts.accKey) {
+      actEl.innerHTML = `
+        <button class="btn-primary-soft" id="lbGoScript">🎙 去抄「${escHtml(D.accounts[opts.accKey].name)}」闭环话术</button>
+        <button class="btn-outline-soft" id="lbGoAccProds">只看该达人全部商品</button>
+      `;
+      document.getElementById('lbGoScript').onclick = () => {
+        closeLightbox();
+        window._jumpScript(opts.accKey);
+      };
+      document.getElementById('lbGoAccProds').onclick = () => {
+        closeLightbox();
+        window._jumpProds(opts.accKey);
+      };
+    } else {
+      actEl.innerHTML = '';
+    }
+    document.getElementById('lightboxModal').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightboxModal').classList.remove('open');
+  }
+  document.getElementById('closeLightboxBtn').onclick = closeLightbox;
+  document.getElementById('lightboxModal').addEventListener('click', e => {
+    if (e.target.id === 'lightboxModal') closeLightbox();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeLightbox();
+      if (document.getElementById('prompterModal').classList.contains('open')) {
+        stopTimer();
+        document.getElementById('prompterModal').classList.remove('open');
+      }
+    }
+  });
+
+  // Hero 织物色卡渲染（附带各达人 1 号爆款真实主图）
+  function renderHero() {
+    document.getElementById('disclaimerText').textContent = D.meta.disclaimer;
+    const totalSku = ACC_KEYS.reduce((s, k) => s + D.accounts[k].products.length, 0);
+    document.getElementById('skuTotalCount').textContent = totalSku + ' 组';
+
+    const strip = document.getElementById('heroSwatchStrip');
+    strip.innerHTML = ACC_KEYS.map(k => {
+      const a = D.accounts[k];
+      const thumb = a.products[0] ? a.products[0].img : a.roomImg;
+      return `
+        <button class="swatch-chip" data-jump="${k}">
+          <img class="swatch-thumb" src="${thumb}" alt="${escHtml(a.name)}主推款" />
+          <span class="swatch-meta">
+            <b><i style="background:${a.swatch}"></i>${escHtml(a.name)}</b>
+            <span>主推 ${escHtml(a.stats.mainPriceExact)} · ${a.products.length} 款主图</span>
+          </span>
+        </button>`;
+    }).join('');
+    strip.querySelectorAll('.swatch-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window._jumpProds(btn.dataset.jump);
+      });
+    });
+  }
+
+  // TAB 1: 产品主图选品库
+  function initProductFilters() {
+    renderProdAccPills();
+    document.querySelectorAll('#prodViewSwitch .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#prodViewSwitch .seg-btn').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        state.prodView = btn.dataset.view;
+        renderProducts();
+      });
+    });
+    document.getElementById('prodMaxPrice').oninput = e => {
+      state.prodMaxPrice = Number(e.target.value);
+      document.getElementById('prodMaxPriceVal').textContent = `≤ ¥${state.prodMaxPrice}`;
+      renderProducts();
+    };
+    document.getElementById('prodSort').onchange = e => { state.prodSort = e.target.value; renderProducts(); };
+    document.getElementById('prodSearch').oninput = e => { state.prodQuery = e.target.value; renderProducts(); };
+    renderProducts();
+  }
+
+  function renderProdAccPills() {
+    const total = ACC_KEYS.reduce((s, k) => s + D.accounts[k].products.length, 0);
+    const pillsEl = document.getElementById('prodAccPills');
+    pillsEl.innerHTML = `
+      <button class="prod-acc-pill ${state.prodAcc === 'all' ? 'active' : ''}" data-acc="all">全部 4 位达人（${total} 款）</button>
+    ` + ACC_KEYS.map(k => {
+      const a = D.accounts[k];
+      return `<button class="prod-acc-pill ${state.prodAcc === k ? 'active' : ''}" data-acc="${k}">
+        <i style="background:${a.swatch}"></i>${escHtml(a.name)}（${a.products.length} 款 · 主推 ${escHtml(a.stats.mainPriceExact)}）
+      </button>`;
+    }).join('');
+
+    pillsEl.querySelectorAll('.prod-acc-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.prodAcc = btn.dataset.acc;
+        renderProdAccPills();
+        renderProducts();
+      });
+    });
+  }
+
+  function getFilteredProducts() {
+    let rows = [];
+    ACC_KEYS.forEach(k => {
+      const a = D.accounts[k];
+      a.products.forEach((p, idx) => rows.push({
+        ...p, idx, accKey: k, accName: a.name, swatch: a.swatch
+      }));
+    });
+    if (state.prodAcc !== 'all') rows = rows.filter(r => r.accKey === state.prodAcc);
+    rows = rows.filter(r => r.price <= state.prodMaxPrice);
+    const q = state.prodQuery.trim().toLowerCase();
+    if (q) rows = rows.filter(r => (r.title + r.type + r.tag + r.accName + r.no + r.origPrice).toLowerCase().includes(q));
+    if (state.prodSort === 'asc') rows.sort((a, b) => a.price - b.price);
+    if (state.prodSort === 'desc') rows.sort((a, b) => b.price - a.price);
+    return rows;
+  }
+
+  function renderProducts() {
+    const rows = getFilteredProducts();
+    const galleryEl = document.getElementById('prodGallery');
+    const tableWrap = document.getElementById('prodTableWrap');
+
+    if (rows.length > 0) {
+      const prices = rows.map(r => r.price);
+      const minP = Math.min(...prices);
+      const maxP = Math.max(...prices);
+      document.getElementById('prodCountTip').innerHTML =
+        `当前筛选共展示 <b>${rows.length}</b> 款产品主图 · 精确售价跨度 <b style="color:var(--ginger);font-family:var(--font-mono);">¥${minP} ~ ¥${maxP}</b>`;
+    } else {
+      document.getElementById('prodCountTip').textContent = '当前筛选条件下暂无匹配商品';
+    }
+
+    galleryEl.style.display = state.prodView === 'gallery' ? 'grid' : 'none';
+    tableWrap.style.display = state.prodView === 'table' ? 'block' : 'none';
+
+    if (rows.length === 0) {
+      galleryEl.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:34px;">当前筛选条件下无匹配商品，可调高售价上限或清空关键词。</div>`;
+      document.getElementById('prodTableBody').innerHTML = `<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--ink-faint);">当前筛选条件下无匹配商品。</td></tr>`;
+      return;
+    }
+
+    galleryEl.innerHTML = rows.map((r, i) => {
+      const isMain = r.no.includes('主推');
+      const isOfficial = r.imgNote === '官方主图';
+      return `
+        <article class="prod-card">
+          <div class="prod-img-wrap" data-lb-idx="${i}">
+            <img src="${r.img}" alt="${escHtml(r.title)}" loading="lazy" />
+            <span class="prod-badge-slot ${isMain ? 'is-main' : ''}">${escHtml(r.no)}</span>
+            <span class="prod-badge-src ${isOfficial ? '' : 'is-real'}">${escHtml(r.imgNote)}</span>
+            <span class="prod-badge-acc"><i style="background:${r.swatch}"></i>${escHtml(r.accName)}</span>
+          </div>
+          <div class="prod-card-body">
+            <div class="prod-price-row">
+              <span class="price-exact">¥${r.price}</span>
+              <span class="price-orig">${escHtml(r.origPrice)}</span>
+            </div>
+            <div class="prod-title" title="${escHtml(r.title)}">${escHtml(r.title)}</div>
+            <div class="prod-tags">
+              <span class="pill-mini matcha">${escHtml(r.type)}</span>
+              <span class="pill-mini">${escHtml(r.tag)}</span>
+              ${r.comm && r.comm !== '-' ? `<span class="pill-mini ginger">佣金 ${escHtml(r.comm)}</span>` : ''}
+            </div>
+            <div class="prod-card-foot">
+              <button class="prod-link-btn" data-lb-idx="${i}">🔍 放大看主图</button>
+              <button class="prod-link-btn" onclick="window._jumpScript('${r.accKey}')">抄该达人话术 →</button>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+
+    galleryEl.querySelectorAll('[data-lb-idx]').forEach(el => {
+      el.addEventListener('click', () => {
+        const r = rows[Number(el.dataset.lbIdx)];
+        openLightbox({
+          img: r.img,
+          imgNote: r.imgNote,
+          accMeta: `${r.accName} · ${r.no} · ${r.type}`,
+          title: r.title,
+          price: `¥${r.price}`,
+          origPrice: r.origPrice,
+          detail: `<b>核心卖点：</b>${escHtml(r.tag)}<br><b>佣金特征：</b>${escHtml(r.comm)}<br><b>货盘定位：</b>${escHtml(D.accounts[r.accKey].tag)}`,
+          accKey: r.accKey
+        });
+      });
+    });
+
+    document.getElementById('prodTableBody').innerHTML = rows.map((r, i) => `
+      <tr>
+        <td><img class="tbl-thumb" src="${r.img}" alt="${escHtml(r.title)}" data-tbl-idx="${i}" /></td>
+        <td><span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap;"><i style="width:9px;height:9px;border-radius:50%;background:${r.swatch};display:inline-block;"></i>${escHtml(r.accName)}</span></td>
+        <td><span class="pill-mini">${escHtml(r.no)}</span></td>
+        <td style="max-width:290px;font-weight:500;">${escHtml(r.title)}<div style="font-size:11px;color:var(--ink-faint);margin-top:2px;">图源：${escHtml(r.imgNote)}</div></td>
+        <td><span class="pill-mini matcha">${escHtml(r.type)}</span></td>
+        <td><span class="price-exact" style="font-size:16px;">¥${r.price}</span></td>
+        <td><span class="price-orig" style="text-align:left;">${escHtml(r.origPrice)}</span></td>
+        <td style="font-size:12.5px;color:var(--ink-muted);">${escHtml(r.tag)}</td>
+        <td style="font-family:var(--font-mono);font-size:12px;">${escHtml(r.comm)}</td>
+      </tr>`).join('');
+
+    document.querySelectorAll('[data-tbl-idx]').forEach(img => {
+      img.addEventListener('click', () => {
+        const r = rows[Number(img.dataset.tblIdx)];
+        openLightbox({
+          img: r.img,
+          imgNote: r.imgNote,
+          accMeta: `${r.accName} · ${r.no} · ${r.type}`,
+          title: r.title,
+          price: `¥${r.price}`,
+          origPrice: r.origPrice,
+          detail: `<b>核心卖点：</b>${escHtml(r.tag)}<br><b>佣金特征：</b>${escHtml(r.comm)}`,
+          accKey: r.accKey
+        });
+      });
+    });
+  }
+
+  // TAB 2: 逻辑闭环话术工坊
+  function formatFlowLines(linesText) {
+    return linesText.split('\n').filter(Boolean).map(line => {
+      const isSub = line.startsWith('【男副播】') || line.startsWith('【女副播】') || line.startsWith('【副播】');
+      return `<p class="${isSub ? 'is-sub' : ''}">${escHtml(line)}</p>`;
+    }).join('');
+  }
+
+  function renderScriptStudio() {
+    const accTabs = document.getElementById('scriptAccTabs');
+    accTabs.innerHTML = ACC_KEYS.map(k => {
+      const a = D.accounts[k];
+      return `<button class="acc-tab ${state.scriptAcc === k ? 'active' : ''}" data-acc="${k}">
+        <span class="dot" style="background:${a.swatch}"></span>${escHtml(a.name)}（主推 ${escHtml(a.stats.mainPriceExact)}）
+      </button>`;
+    }).join('');
+    accTabs.querySelectorAll('.acc-tab').forEach(b => {
+      b.addEventListener('click', () => {
+        state.scriptAcc = b.dataset.acc;
+        renderScriptStudio();
+      });
+    });
+
+    const acc = D.accounts[state.scriptAcc];
+
+    // 账号实景 + 4 款主推主图导览
+    const top4 = acc.products.slice(0, 4);
+    const bannerEl = document.getElementById('studioVisualBanner');
+    bannerEl.innerHTML = `
+      <img class="studio-room-thumb" src="${acc.roomImg}" alt="${escHtml(acc.name)}直播间实景" id="studioRoomClick" />
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+          <span class="stamp-pass">✓ ${escHtml(acc.recordDuration)}</span>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);">抖音号 ${escHtml(acc.dyId)}</span>
+        </div>
+        <h3 style="font-family:var(--font-serif);font-size:18px;margin-bottom:4px;">${escHtml(acc.name)} · ${escHtml(acc.visual.styleTitle)}</h3>
+        <p style="font-size:13px;color:var(--ink-muted);margin-bottom:6px;">${escHtml(acc.visual.team)}</p>
+        <div style="font-size:12px;color:var(--ink-faint);">价格矩阵：<b>${escHtml(acc.stats.priceSummary)}</b></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+          <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">该达人主力产品主图（点击放大）</span>
+          <button class="prod-link-btn" onclick="window._jumpProds('${acc.key}')">全部 ${acc.products.length} 款 →</button>
+        </div>
+        <div class="studio-mini-strip">
+          ${top4.map((p, idx) => `
+            <div class="studio-mini-item" data-smini="${idx}" title="${escHtml(p.title)}">
+              <img src="${p.img}" alt="${escHtml(p.title)}" />
+              <span>¥${p.price}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    `;
+    document.getElementById('studioRoomClick').onclick = () => {
+      openLightbox({
+        img: acc.roomImg,
+        imgNote: '直播间实景画面',
+        accMeta: `${acc.name} · 抖音号 ${acc.dyId}`,
+        title: `${acc.name} 直播间画面布局与场景实拍`,
+        detail: `<b>画面展示：</b>${escHtml(acc.visual.camera)}<br><br><b>背景布局：</b>${escHtml(acc.visual.background)}<br><br><b>贴片与中控：</b>${escHtml(acc.visual.overlay)}`,
+        accKey: acc.key
+      });
+    };
+    bannerEl.querySelectorAll('[data-smini]').forEach(el => {
+      el.addEventListener('click', () => {
+        const p = top4[Number(el.dataset.smini)];
+        openLightbox({
+          img: p.img,
+          imgNote: p.imgNote,
+          accMeta: `${acc.name} · ${p.no} · ${p.type}`,
+          title: p.title,
+          price: `¥${p.price}`,
+          origPrice: p.origPrice,
+          detail: `<b>核心卖点：</b>${escHtml(p.tag)}<br><b>佣金特征：</b>${escHtml(p.comm)}`,
+          accKey: acc.key
+        });
+      });
+    });
+
+    const q = state.scriptQuery.trim().toLowerCase();
+    const showFlow = state.scriptMode === 'flow' || state.scriptMode === 'both';
+    const showMods = state.scriptMode === 'modules' || state.scriptMode === 'both';
+    document.getElementById('moduleFilterBar').style.display = showMods ? 'flex' : 'none';
+
+    // 渲染完整逻辑闭环剧本
+    const flowSec = document.getElementById('fullFlowSection');
+    if (showFlow) {
+      const steps = acc.fullFlow.filter(st =>
+        !q || st.step.toLowerCase().includes(q) || st.action.toLowerCase().includes(q) || st.lines.toLowerCase().includes(q) || st.role.toLowerCase().includes(q)
+      );
+      flowSec.innerHTML = `
+        <div class="section-head" style="margin-top:8px;">
+          <div>
+            <h2>${escHtml(acc.name)} · 一轮完整闭环顺读剧本（共 ${acc.fullFlow.length} 幕 · 零断头）</h2>
+            <p>按真实过款顺序从头读到尾即可完成一轮高转化循环，可点顶部「▶ 2.5分钟闭环提词」直接上播演练</p>
+          </div>
+          <button class="btn-prompter" style="font-size:12.5px;padding:7px 14px;" onclick="window._openPrompterFor('${acc.key}')">▶ 用此剧本开启提词演练</button>
+        </div>
+        ${steps.length ? `
+          <div class="flow-timeline">
+            ${steps.map((st, idx) => `
+              <div class="flow-card">
+                <div class="flow-head">
+                  <div class="flow-title">${escHtml(st.step)}</div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="pill-mini matcha">${escHtml(st.role)}</span>
+                    <button class="btn-copy" data-flow-copy="${idx}">复制本幕</button>
+                  </div>
+                </div>
+                <div class="flow-action"><b>🎬 镜头与配合动作：</b>${escHtml(st.action)}</div>
+                <div class="flow-lines">${formatFlowLines(st.lines)}</div>
+              </div>`).join('')}
+          </div>` : `<div class="card" style="text-align:center;color:var(--ink-muted);margin-bottom:16px;">完整闭环剧本中未匹配到「${escHtml(state.scriptQuery)}」。</div>`}
+      `;
+      flowSec.querySelectorAll('[data-flow-copy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = steps[Number(btn.dataset.flowCopy)];
+          copyText(`${st.step}\n[动作] ${st.action}\n${st.lines}`, `已复制「${st.step}」话术！`);
+        });
+      });
+    } else {
+      flowSec.innerHTML = '';
+    }
+
+    // 渲染 6 大专业运营模块
+    const listEl = document.getElementById('scriptList');
+    if (showMods) {
+      const mods = state.scriptMod === 'all' ? MOD_KEYS : [state.scriptMod];
+      const modHtml = mods.map(mk => {
+        const m = acc.scripts[mk];
+        const quotes = m.quotes.filter(item =>
+          !q || item.text.toLowerCase().includes(q) || item.role.toLowerCase().includes(q) || m.title.toLowerCase().includes(q) || m.summary.toLowerCase().includes(q)
+        );
+        if (q && quotes.length === 0) return '';
+        return `
+          <div class="script-card">
+            <div class="script-card-head">
+              <h3>${MOD_LABELS[mk]} · ${escHtml(m.title)}</h3>
+              <span class="pill-mini">${escHtml(acc.name)}</span>
+            </div>
+            <div class="script-summary">${escHtml(m.summary)}</div>
+            ${quotes.map(qt => {
+              const roleClass = qt.role.includes('副播') || qt.role.includes('演戏') ? 'role-sub'
+                : (qt.role.includes('中控') || qt.role.includes('贴片') || qt.role.includes('短视频') ? 'role-ctrl' : '');
+              return `
+                <div class="quote-box ${roleClass}">
+                  <div>
+                    <span class="quote-role">${escHtml(qt.role)}</span>
+                    <div class="quote-text">${escHtml(qt.text)}</div>
+                  </div>
+                  <button class="btn-copy" data-copy="${escHtml(qt.text)}">复制话术</button>
+                </div>`;
+            }).join('')}
+          </div>`;
+      }).join('');
+
+      listEl.innerHTML = (state.scriptMode === 'both' ? `
+        <div class="section-head" style="margin-top:24px;">
+          <div>
+            <h2>${escHtml(acc.name)} · 6 大专业运营模块拆解</h2>
+            <p>按专业直播运营框架拆分，方便针对单个薄弱环节单独背诵与复用</p>
+          </div>
+        </div>` : '') + (modHtml || `<div class="card" style="text-align:center;color:var(--ink-muted);">6 大模块中未匹配到包含「${escHtml(state.scriptQuery)}」的话术。</div>`);
+
+      listEl.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy));
+      });
+    } else {
+      listEl.innerHTML = '';
+    }
+  }
+
+  document.querySelectorAll('#scriptModeSwitch .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#scriptModeSwitch .seg-btn').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      state.scriptMode = btn.dataset.mode;
+      renderScriptStudio();
+    });
+  });
+  document.querySelectorAll('.mod-chip').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.mod-chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      state.scriptMod = c.dataset.mod;
+      renderScriptStudio();
+    });
+  });
+  document.getElementById('scriptSearch').addEventListener('input', e => {
+    state.scriptQuery = e.target.value;
+    renderScriptStudio();
+  });
+  document.getElementById('copyFullFlowBtn').addEventListener('click', () => {
+    const acc = D.accounts[state.scriptAcc];
+    const text = `【${acc.name} · 一轮完整闭环顺读剧本（主推 ${acc.stats.mainPriceExact}）】\n\n` + acc.fullFlow.map(st =>
+      `## ${st.step}（${st.role}）\n[镜头动作] ${st.action}\n${st.lines}`
+    ).join('\n\n');
+    copyText(text, `已复制「${acc.name}」完整闭环剧本！`);
+  });
+  document.getElementById('copyAllScriptsBtn').addEventListener('click', () => {
+    const acc = D.accounts[state.scriptAcc];
+    const text = `【${acc.name} · 专业直播运营6模块话术】\n\n` + MOD_KEYS.map(mk => {
+      const m = acc.scripts[mk];
+      return `## ${MOD_LABELS[mk]} ${m.title}\n` + m.quotes.map(q => `[${q.role}] ${q.text}`).join('\n');
+    }).join('\n\n');
+    copyText(text, `已复制「${acc.name}」全部 6 模块拆解话术！`);
+  });
+
+  // TAB 3: 质检墙 & PK 对比
+  function renderScreeningAndPK() {
+    document.getElementById('screeningWall').innerHTML = D.screening.map(s => {
+      const acc = s.accountKey ? D.accounts[s.accountKey] : null;
+      const thumbs = acc ? acc.products.slice(0, 3) : [];
+      return `
+        <div class="tag-card ${s.status}" ${s.accountKey ? `data-open-acc="${s.accountKey}"` : ''}>
+          ${s.status === 'fail' ? `<span class="stamp-fail">PASS 淘汰</span>` : `<span class="stamp-pass">✓ ${escHtml(s.badge)}</span>`}
+          <h3>${escHtml(s.name)}</h3>
+          <div class="dy">抖音号：${escHtml(s.dyId)} · 粉丝 ${escHtml(s.fans)}</div>
+          ${thumbs.length ? `<div class="tag-thumb-strip">${thumbs.map(t => `<img src="${t.img}" alt="${escHtml(t.title)}" />`).join('')}</div>` : ''}
+          <div class="tag-kv"><span>近30天付费：<b>${escHtml(s.paidPct)}</b></span><span>${escHtml(s.shops)}</span></div>
+          <div class="tag-kv" style="border:none;padding-top:4px;margin-top:2px;">
+            <span>30天战绩：<b>${escHtml(s.sales30d)}</b></span>
+            ${s.cmmUrl ? `<a href="${s.cmmUrl}" target="_blank" onclick="event.stopPropagation()">蝉妈妈↗</a>` : `<span style="color:var(--ink-faint)">实测新号</span>`}
+          </div>
+          <p class="tag-reason">${escHtml(s.reason)}</p>
+        </div>`;
+    }).join('');
+
+    document.querySelectorAll('.tag-card.pass').forEach(el => {
+      el.addEventListener('click', () => window._jumpScript(el.dataset.openAcc));
+    });
+
+    const opts = ACC_KEYS.map(k => `<option value="${k}">${escHtml(D.accounts[k].name)}（主推 ${escHtml(D.accounts[k].stats.mainPriceExact)}）</option>`).join('');
+    const leftSel = document.getElementById('pkLeft');
+    const rightSel = document.getElementById('pkRight');
+    leftSel.innerHTML = opts; rightSel.innerHTML = opts;
+    leftSel.value = state.pkLeft; rightSel.value = state.pkRight;
+    leftSel.onchange = () => { state.pkLeft = leftSel.value; renderPKStage(); };
+    rightSel.onchange = () => { state.pkRight = rightSel.value; renderPKStage(); };
+    document.getElementById('pkSwapBtn').onclick = () => {
+      [state.pkLeft, state.pkRight] = [state.pkRight, state.pkLeft];
+      leftSel.value = state.pkLeft; rightSel.value = state.pkRight;
+      renderPKStage();
+    };
+    renderPKStage();
+  }
+
+  function renderPKStage() {
+    const keys = [state.pkLeft, state.pkRight];
+    const stageEl = document.getElementById('pkStage');
+    stageEl.innerHTML = keys.map(k => {
+      const a = D.accounts[k];
+      const top4 = a.products.slice(0, 4);
+      return `
+        <div class="pk-col">
+          <div class="pk-head" style="background:linear-gradient(135deg, ${a.swatch}, #2C221E);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3>${escHtml(a.name)}</h3>
+              <span style="font-family:var(--font-mono);font-size:12px;background:rgba(255,255,255,0.18);padding:3px 10px;border-radius:999px;">${escHtml(a.dyId)}</span>
+            </div>
+            <div class="sub">${escHtml(a.tag)}</div>
+          </div>
+          <div class="pk-body">
+            <div class="pk-visual-row">
+              <div class="pk-room-box" data-pk-room="${k}">
+                <img src="${a.roomImg}" alt="${escHtml(a.name)}直播间实景" />
+                <div class="pk-room-cap">📷 直播间实景（点击放大）</div>
+              </div>
+              <div class="pk-mini-prods">
+                ${top4.map((p, idx) => `
+                  <div class="pk-mini-prod" data-pk-prod="${k}:${idx}" title="${escHtml(p.title)}">
+                    <img src="${p.img}" alt="${escHtml(p.title)}" />
+                    <span class="pk-mini-price">¥${p.price}</span>
+                  </div>`).join('')}
+              </div>
+            </div>
+            <div class="pk-metric-grid">
+              <div class="pk-metric"><span>主推精确售价</span><b style="color:var(--ginger)">${escHtml(a.stats.mainPriceExact)}</b></div>
+              <div class="pk-metric"><span>近30天销售额</span><b>${escHtml(a.stats.sales30d)}</b></div>
+              <div class="pk-metric"><span>预估付费占比</span><b style="color:var(--matcha)">${escHtml(a.stats.paidPct)}</b></div>
+              <div class="pk-metric"><span>实时在线人数</span><b>${escHtml(a.stats.liveOnline)}</b></div>
+              <div class="pk-metric"><span>推荐 Feed</span><b>${escHtml(a.stats.feedPct)}</b></div>
+              <div class="pk-metric"><span>关联店铺规模</span><b>${escHtml(a.stats.shops)}</b></div>
+            </div>
+            <div class="pk-block">
+              <h4>🎯 精确价格矩阵 & 佣金特征</h4>
+              <p><b>${escHtml(a.stats.priceSummary)}</b><br><span style="font-size:12px;color:var(--ink-faint);">${escHtml(a.stats.commissionNote)}</span></p>
+            </div>
+            <div class="pk-block">
+              <h4>🎭 直播风格与人设</h4>
+              <p><b>${escHtml(a.visual.styleTitle)}</b>：${escHtml(a.visual.styleDesc)}</p>
+            </div>
+            <div class="pk-block">
+              <h4>📷 画面展示情况</h4>
+              <p>${escHtml(a.visual.camera)}</p>
+            </div>
+            <div class="pk-block">
+              <h4>🏠 背景布局 & 贴片</h4>
+              <p>${escHtml(a.visual.background)}<br><b>贴片与中控：</b>${escHtml(a.visual.overlay)}</p>
+            </div>
+            <div class="pk-block" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-copy" onclick="window._jumpScript('${k}')" style="background:var(--matcha);color:#fff;border-color:var(--matcha);padding:8px 14px;">看完整闭环话术 →</button>
+              <button class="btn-copy" onclick="window._jumpProds('${k}')" style="padding:8px 14px;">看它的全部主图选品</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    stageEl.querySelectorAll('[data-pk-room]').forEach(el => {
+      el.addEventListener('click', () => {
+        const a = D.accounts[el.dataset.pkRoom];
+        openLightbox({
+          img: a.roomImg, imgNote: '直播间实景画面',
+          accMeta: `${a.name} · 抖音号 ${a.dyId}`,
+          title: `${a.name} 直播间画面布局实拍`,
+          detail: `<b>画面展示：</b>${escHtml(a.visual.camera)}<br><br><b>背景布局：</b>${escHtml(a.visual.background)}`,
+          accKey: a.key
+        });
+      });
+    });
+    stageEl.querySelectorAll('[data-pk-prod]').forEach(el => {
+      el.addEventListener('click', () => {
+        const [ak, idx] = el.dataset.pkProd.split(':');
+        const a = D.accounts[ak];
+        const p = a.products[Number(idx)];
+        openLightbox({
+          img: p.img, imgNote: p.imgNote,
+          accMeta: `${a.name} · ${p.no} · ${p.type}`,
+          title: p.title, price: `¥${p.price}`, origPrice: p.origPrice,
+          detail: `<b>核心卖点：</b>${escHtml(p.tag)}<br><b>佣金特征：</b>${escHtml(p.comm)}`,
+          accKey: a.key
+        });
+      });
+    });
+  }
+
+  window._jumpScript = (k) => { state.scriptAcc = k; renderScriptStudio(); switchTab('scripts'); };
+  window._jumpProds = (k) => {
+    state.prodAcc = k;
+    renderProdAccPills();
+    renderProducts();
+    switchTab('products');
+  };
+  window._openPrompterFor = (k) => {
+    state.prompter.acc = k;
+    state.prompter.step = 0;
+    state.prompter.seconds = 150;
+    document.getElementById('prompterAccSelect').value = k;
+    updateTimerDisplay();
+    renderPrompterStage();
+    document.getElementById('prompterModal').classList.add('open');
+  };
+
+  // TAB 4: 赛道大盘
+  function renderMarket() {
+    document.getElementById('marketKpis').innerHTML = D.market.kpis.map(k => `
+      <div class="kpi-card">
+        <span class="kpi-tag">${escHtml(k.tag)}</span>
+        <div class="kpi-val">${escHtml(k.value)}</div>
+        <div class="kpi-label">${escHtml(k.label)}</div>
+        <div class="kpi-sub">${escHtml(k.sub)}</div>
+      </div>`).join('');
+
+    document.getElementById('priceBandChart').innerHTML = D.market.priceBands.map((p, idx) => `
+      <div class="bar-row">
+        <div class="bar-top">
+          <b>${escHtml(p.band)}</b>
+          <span>销售额占比 <strong>${p.salesPct}%</strong> · 销量占比 ${p.volPct}%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${Math.max(p.salesPct * 1.6, 2)}%;background:${idx === 1 ? 'var(--ginger)' : idx === 2 ? 'var(--matcha)' : 'var(--caramel)'}"></div>
+        </div>
+        <div class="bar-note">${escHtml(p.role)}（大盘区间：${escHtml(p.salesRange)}）</div>
+      </div>`).join('');
+
+    document.getElementById('provinceChart').innerHTML = D.market.provinces.map((p, idx) => `
+      <div class="bar-row" style="margin-bottom:10px;">
+        <div class="bar-top">
+          <b>${idx + 1}. ${escHtml(p.name)}</b>
+          <span>成交占比 ${p.pct.toFixed(2)}%</span>
+        </div>
+        <div class="bar-track" style="height:9px;">
+          <div class="bar-fill" style="width:${(p.pct / 15) * 100}%;background:${idx < 4 ? 'var(--matcha)' : 'var(--caramel)'}"></div>
+        </div>
+      </div>`).join('');
+
+    document.getElementById('campFlowChart').innerHTML = D.market.accountCamps.map(c => `
+      <div style="margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed var(--stitch);">
+        <div class="bar-top">
+          <b>${escHtml(c.camp)}（共 ${escHtml(c.totalBase)}）</b>
+          <span>均停留 ${c.staySec}s · 均在线 ${c.avgOnline}</span>
+        </div>
+        <div class="stack-bar">
+          <div class="stack-seg" style="width:${c.feed}%;background:#687D5B" title="推荐Feed ${c.feed}%"></div>
+          <div class="stack-seg" style="width:${c.paid}%;background:#C86D4B" title="预估付费 ${c.paid}%"></div>
+          <div class="stack-seg" style="width:${c.other}%;background:#B89672" title="其他/商城 ${c.other}%"></div>
+          <div class="stack-seg" style="width:${c.video}%;background:#5D453B" title="短视频引流 ${c.video}%"></div>
+          <div class="stack-seg" style="width:${c.follow}%;background:#D9CEBE" title="关注 ${c.follow}%"></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-muted);">
+          Feed <b>${c.feed}%</b> · 付费 <b style="color:${c.paid > 30 ? 'var(--danger)' : 'var(--matcha)'}">${c.paid}%</b> · 其他 ${c.other}% · 短视频 ${c.video}% ｜ ${escHtml(c.tip)}
+        </div>
+      </div>`).join('') + `
+      <div class="legend">
+        <span><i style="background:#687D5B"></i>推荐 Feed</span>
+        <span><i style="background:#C86D4B"></i>预估付费</span>
+        <span><i style="background:#B89672"></i>其他/广场搜索</span>
+        <span><i style="background:#5D453B"></i>短视频引流</span>
+        <span><i style="background:#D9CEBE"></i>关注</span>
+      </div>`;
+
+    document.getElementById('painPointList').innerHTML = D.market.painPoints.negatives.map(n => `
+      <div class="pain-item">
+        <div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:3px;">差评雷区：${escHtml(n.word)}</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);">破局动作：${escHtml(n.fix)}</div>
+        </div>
+        <span class="pain-badge">${n.count} 次提及</span>
+      </div>`).join('') + `
+      <div class="card-soft" style="margin-top:12px;font-size:12.5px;color:var(--ink-muted);">
+        <b style="color:var(--matcha);">高频正向夸赞词：</b>${D.market.painPoints.positives.map(x => `${escHtml(x.word)}(${x.count})`).join(' · ')}
+      </div>`;
+
+    document.getElementById('liveTypeCards').innerHTML = D.market.liveTypes.map(t => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="kpi-tag" style="margin:0;${t.fit.includes('极高') ? 'background:var(--ginger-soft);color:var(--ginger);' : ''}">适配新号：${escHtml(t.fit)}</span>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);">${escHtml(t.price)}</span>
+        </div>
+        <h3 style="font-family:var(--font-serif);font-size:17px;margin-bottom:6px;">${escHtml(t.name)}</h3>
+        <p style="font-size:13px;color:var(--ink-muted);margin-bottom:10px;">${escHtml(t.desc)}</p>
+        <div style="font-size:12px;color:var(--ink-faint);margin-bottom:10px;">流量特征：${escHtml(t.flow)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${t.examples.map(e => `<a href="${e.url}" target="_blank" style="font-size:12px;background:var(--bg-soft);padding:3px 8px;border-radius:6px;border:1px solid var(--stitch);">${escHtml(e.name)} (${escHtml(e.tag)})</a>`).join('')}
+        </div>
+      </div>`).join('');
+  }
+
+  // TAB 5: 我的首播方案生成器
+  function initPlanner() {
+    document.querySelectorAll('.choice-row').forEach(row => {
+      const g = row.dataset.group;
+      row.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          row.querySelectorAll('.choice-btn').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active');
+          state.plan[g] = btn.dataset.val;
+          renderPlan();
+        });
+      });
+    });
+    document.getElementById('planHeight').oninput = e => { state.plan.height = e.target.value || '163'; renderPlan(); };
+    document.getElementById('planSize').onchange = e => { state.plan.size = e.target.value; renderPlan(); };
+    document.getElementById('planPrice').oninput = e => { state.plan.price = e.target.value || '49.9'; renderPlan(); };
+    renderPlan();
+  }
+
+  function renderPlan() {
+    const { tier, crew, fabric, height, size, price } = state.plan;
+    const bench = tier === 'low' ? (crew === 'dual' ? '菲菲日记 + 蔓柯睡衣' : '蔓柯睡衣（精简单品版）')
+      : tier === 'mid' ? '玲玲情侣款睡衣 + 蔓柯睡衣' : '帆帆睡衣工厂店';
+    const fabricCopy = fabric === 'mili' ? '350g 高密加厚米粒绒/珊瑚绒，里外一体绒毛、可外穿取快递、不掉毛'
+      : fabric === 'double' ? '外雪花绒 + 内北极绒双层复合（一套三斤多），100分抗静电、三遍16h高温固色、穿黑裤自证不粘毛'
+      : '新升级熊猫绒三层加厚夹棉（一套四斤），内层牛奶绒一秒升温、锁棉压棉机洗不结块、穿到零下15度';
+    const sceneCopy = tier === 'high'
+      ? '暖米色卧室/试衣间实景 + 钓鱼落地灯 + 长毛地毯 + 左侧落地衣架，无廉价大字报，备 1 件低价单层仿版现场对比打假 AB 货'
+      : tier === 'mid'
+      ? '干净灰褐纯色窗帘 + 一排 6 色美拉德纯色挂架 + 屏幕正中 4 行白字黑边贴片（材质/温度/运费险/下播恢复原价）'
+      : '真实居家卧室或堆叠现货背景 + 可挂红白大字报「清货¥' + price + ' · 有运费险现货速发」，零豪华装修负担';
+    const ladder = tier === 'low'
+      ? `引流 1 号主推款 ¥${price}（设满减 20 元券制造砍价高潮） + 2 号低价睡裤 ¥19.9 + 3 号高毛利男士/厚款 ¥69.9–¥99.9`
+      : tier === 'mid'
+      ? `1 号立领情侣主推 ¥${price}（立减 10 元券） + 2 号大码款 ¥89.9 + 3 号连帽升级款 ¥119.9`
+      : `1 号活动主推款 ¥${price}（领大额立减券） + 2 号同厚复购款 ¥99.9 + 3 号原价锚点款 ¥159.9 + 15% 跨店夹棉款`;
+    const rhythm = crew === 'dual'
+      ? '采用「女主播试穿讲工艺 + 副播卡 5 分钟截单/发券/改价后 15 秒全卖点复述」双人铁三角，早场 07:00–11:00 或 下午场 13:36–19:30（5–6 小时精品场）'
+      : '单人开播优先用「4 行痛点贴片 + 一对一点名试色答疑 + 2.5 分钟单品循环 + 赛前 20 分钟连发 3 条 6 秒不挂车引流短视频」';
+
+    const ctrlLines = [
+      `1号主推款今天活动到手仅 ¥${price}！${fabric === 'cotton' ? '一套四斤零下15度' : fabric === 'double' ? '双层复合三斤多现货' : '加厚保暖现货速发'}，带运费险！`,
+      `主播身高 ${height}cm 实穿【${size}】，卡码或微胖直接报身高体重给您精准推码！`,
+      `${tier === 'low' ? '清货福利没多少库存了，领左上角券拍1号链接，现货明天发！' : '源头直发拒绝AB货，七天无理由+运费险放心试穿！'}`
+    ];
+
+    document.getElementById('planResult').innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <span class="stamp-pass">✨ 专属首播配置已生成</span>
+        <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);">对标路线：${escHtml(bench)}</span>
+      </div>
+      <h3 style="font-family:var(--font-serif);font-size:21px;margin-bottom:14px;">推荐首播主攻模型：${escHtml(bench)}</h3>
+      <div class="pk-block" style="border:none;padding-top:0;margin-top:0;">
+        <h4>1. 阶梯货盘与精确价格建议</h4>
+        <p>${escHtml(ladder)}</p>
+      </div>
+      <div class="pk-block">
+        <h4>2. 核心塑品话术卖点</h4>
+        <p>${escHtml(fabricCopy)}</p>
+      </div>
+      <div class="pk-block">
+        <h4>3. 直播间背景布置 & 视觉建议</h4>
+        <p>${escHtml(sceneCopy)}</p>
+      </div>
+      <div class="pk-block">
+        <h4>4. 开播排班与节奏打法</h4>
+        <p>${escHtml(rhythm)}</p>
+      </div>
+      <div class="pk-block">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h4 style="margin:0;">5. 专属中控公屏 3 句刷屏词（可直接复制）</h4>
+          <button class="btn-copy" id="copyPlanCtrlBtn">复制 3 句刷屏词</button>
+        </div>
+        ${ctrlLines.map((l, i) => `<div class="card-soft" style="margin-bottom:8px;font-size:13px;padding:10px 12px;"><b>第 ${i+1} 句：</b>${escHtml(l)}</div>`).join('')}
+      </div>
+    `;
+    document.getElementById('copyPlanCtrlBtn').onclick = () => copyText(ctrlLines.join('\n'), '已复制定制中控 3 句刷屏词！');
+  }
+
+  // 2.5 分钟实战提词器（直连 acc.fullFlow 完整闭环剧本）
+  function initPrompter() {
+    const sel = document.getElementById('prompterAccSelect');
+    sel.innerHTML = ACC_KEYS.map(k => `<option value="${k}">${escHtml(D.accounts[k].name)}（主推 ${escHtml(D.accounts[k].stats.mainPriceExact)}）</option>`).join('');
+    sel.value = state.prompter.acc;
+    sel.onchange = () => {
+      state.prompter.acc = sel.value;
+      state.prompter.step = 0;
+      renderPrompterStage();
+    };
+
+    document.getElementById('openPrompterBtn').onclick = () => {
+      document.getElementById('prompterModal').classList.add('open');
+      renderPrompterStage();
+    };
+    document.getElementById('closePrompterBtn').onclick = () => {
+      stopTimer();
+      document.getElementById('prompterModal').classList.remove('open');
+    };
+    document.getElementById('prompterPlayBtn').onclick = toggleTimer;
+    document.getElementById('prompterResetBtn').onclick = () => {
+      stopTimer();
+      state.prompter.seconds = 150;
+      state.prompter.step = 0;
+      updateTimerDisplay();
+      renderPrompterStage();
+    };
+    document.getElementById('prompterPrevBtn').onclick = () => {
+      const len = D.accounts[state.prompter.acc].fullFlow.length;
+      state.prompter.step = (state.prompter.step + len - 1) % len;
+      renderPrompterStage();
+    };
+    document.getElementById('prompterNextBtn').onclick = () => {
+      const len = D.accounts[state.prompter.acc].fullFlow.length;
+      state.prompter.step = (state.prompter.step + 1) % len;
+      renderPrompterStage();
+    };
+  }
+
+  function updateTimerDisplay() {
+    const m = String(Math.floor(state.prompter.seconds / 60)).padStart(2, '0');
+    const s = String(state.prompter.seconds % 60).padStart(2, '0');
+    document.getElementById('prompterTimer').textContent = `${m}:${s}`;
+  }
+  function stopTimer() {
+    clearInterval(state.prompter.interval);
+    state.prompter.running = false;
+    document.getElementById('prompterPlayBtn').textContent = '▶ 开始 2:30 倒计时';
+  }
+  function toggleTimer() {
+    if (state.prompter.running) { stopTimer(); return; }
+    state.prompter.running = true;
+    document.getElementById('prompterPlayBtn').textContent = '⏸ 暂停演练';
+    state.prompter.interval = setInterval(() => {
+      const len = D.accounts[state.prompter.acc].fullFlow.length;
+      state.prompter.seconds--;
+      if (state.prompter.seconds < 0) {
+        state.prompter.seconds = 150;
+        showToast('已完成一轮 2 分 30 秒完整闭环，自动开启下一轮！');
+      }
+      const elapsed = 150 - state.prompter.seconds;
+      const autoStep = Math.min(len - 1, Math.floor(elapsed / (150 / len)));
+      if (autoStep !== state.prompter.step) {
+        state.prompter.step = autoStep;
+        renderPrompterStage();
+      }
+      updateTimerDisplay();
+    }, 1000);
+  }
+
+  function renderPrompterStage() {
+    const acc = D.accounts[state.prompter.acc];
+    const flow = acc.fullFlow;
+    if (state.prompter.step >= flow.length) state.prompter.step = 0;
+    const cur = flow[state.prompter.step];
+
+    const stepsEl = document.getElementById('prompterSteps');
+    stepsEl.style.gridTemplateColumns = `repeat(${flow.length}, 1fr)`;
+    stepsEl.innerHTML = flow.map((st, idx) => `
+      <div class="step-bar-item ${idx === state.prompter.step ? 'active' : ''}" data-step="${idx}">
+        第 ${idx + 1} 幕
+      </div>
+    `).join('');
+    stepsEl.querySelectorAll('.step-bar-item').forEach(el => {
+      el.onclick = () => { state.prompter.step = Number(el.dataset.step); renderPrompterStage(); };
+    });
+
+    const paragraphs = cur.lines.split('\n').filter(Boolean);
+    document.getElementById('prompterStage').innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <span style="background:rgba(104,125,91,0.28);color:#B8D4A7;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">${escHtml(cur.role)}</span>
+        <span style="font-size:12px;color:#A6978B;">${escHtml(acc.name)} · 共 ${flow.length} 幕完整闭环</span>
+      </div>
+      <h3>${escHtml(cur.step)}</h3>
+      <div class="prompter-action">🎬 <b>镜头动作：</b>${escHtml(cur.action)}</div>
+      ${paragraphs.map(p => `<div class="prompter-quote">${escHtml(p)}</div>`).join('')}
+    `;
+  }
+
+  // 启动渲染
+  renderHero();
+  initProductFilters();
+  renderScriptStudio();
+  renderScreeningAndPK();
+  renderMarket();
+  initPlanner();
+  initPrompter();
+})();
+</script>
+</body>
+</html>
